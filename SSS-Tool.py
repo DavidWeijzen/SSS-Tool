@@ -211,10 +211,11 @@ class SecretApp:
         menubar = tk.Menu(root)
         root.config(menu=menubar)
         
-        # Help menu
-        help_menu = tk.Menu(menubar, tearoff=0)
-        menubar.add_cascade(label="Help", menu=help_menu)
-        help_menu.add_command(label="About", command=self.show_about)
+        # About menu
+        about_menu = tk.Menu(menubar, tearoff=0)
+        menubar.add_cascade(label="About", menu=about_menu)
+        about_menu.add_command(label="License", command=self.show_license)
+        about_menu.add_command(label="Acknowledgements", command=self.show_acknowledgements)
         
         self.notebook = ttk.Notebook(root)
         self.notebook.pack(expand=True, fill='both', padx=10, pady=10)
@@ -230,15 +231,15 @@ class SecretApp:
         self.init_decode_tab()
         self.init_encode_tab()
 
-    def show_about(self):
-        """Display the about dialog."""
-        about_window = tk.Toplevel(self.root)
-        about_window.title("About Shamir's Secret Sharing Tool")
-        about_window.geometry("680x680")
-        about_window.resizable(False, False)
+    def show_license(self):
+        """Display the license dialog."""
+        license_window = tk.Toplevel(self.root)
+        license_window.title("License - Shamir's Secret Sharing Tool")
+        license_window.geometry("680x680")
+        license_window.resizable(False, False)
         
         # Create a frame to hold content with proper padding
-        content_frame = tk.Frame(about_window)
+        content_frame = tk.Frame(license_window)
         content_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=20)
         
         # Title
@@ -250,23 +251,60 @@ class SecretApp:
         copyright_label.pack(pady=(0, 15))
         
         # Text content using Label with 10pt font and wrapping
-        about_text = ("This program is free software: you can redistribute it and/or modify it "
-                     "under the terms of the GNU General Public License as published by the Free "
-                     "Software Foundation, either version 3 of the License, or (at your option) "
-                     "any later version.\n\n"
-                     "This program is distributed in the hope that it will be useful, but "
-                     "WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY "
-                     "or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License "
-                     "for more details.\n\n"
-                     "You should have received a copy of the GNU General Public License along "
-                     "with this program. If not, see <https://www.gnu.org/licenses/>")
+        license_text = ("This program is free software: you can redistribute it and/or modify it "
+                       "under the terms of the GNU General Public License as published by the Free "
+                       "Software Foundation, either version 3 of the License, or (at your option) "
+                       "any later version.\n\n"
+                       "This program is distributed in the hope that it will be useful, but "
+                       "WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY "
+                       "or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License "
+                       "for more details.\n\n"
+                       "You should have received a copy of the GNU General Public License along "
+                       "with this program. If not, see <https://www.gnu.org/licenses/>")
         
-        text_label = tk.Label(content_frame, text=about_text, font=("Arial", 10), justify=tk.LEFT, 
+        text_label = tk.Label(content_frame, text=license_text, font=("Arial", 10), justify=tk.LEFT, 
                              wraplength=640, relief=tk.FLAT, bg=content_frame.cget('bg'))
         text_label.pack(fill=tk.BOTH, expand=True, pady=10)
         
         # Close button
-        close_btn = ttk.Button(about_window, text="Close", command=about_window.destroy)
+        close_btn = ttk.Button(license_window, text="Close", command=license_window.destroy)
+        close_btn.pack(pady=(0, 15))
+
+    def show_acknowledgements(self):
+        """Display the acknowledgements dialog."""
+        ack_window = tk.Toplevel(self.root)
+        ack_window.title("Acknowledgements - Shamir's Secret Sharing Tool")
+        ack_window.geometry("680x800")
+        ack_window.resizable(False, False)
+        
+        # Create a frame to hold content with proper padding
+        content_frame = tk.Frame(ack_window)
+        content_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=20)
+        
+        # Title
+        title_label = tk.Label(content_frame, text="Acknowledgements", font=("Arial", 14, "bold"))
+        title_label.pack(pady=(0, 15))
+        
+        # Text content using Label with 10pt font and wrapping
+        ack_text = ("This project utilizes the following Python standard libraries:\n\n"
+                   "• tkinter - GUI framework for creating the user interface\n"
+                   "• json - JSON encoder and decoder\n"
+                   "• base64 - Base64 data encodings\n"
+                   "• os - Miscellaneous operating system interfaces\n"
+                   "• secrets - Generate cryptographically strong random numbers\n"
+                   "• hashlib - Secure hashing and message digests\n"
+                   "• struct - Interpret bytes as packed binary data\n"
+                   "All standard library modules are part of Python and are licensed under the "
+                   "Python Software Foundation License (PSFL), which is compatible with the "
+                   "GNU General Public License v3.\n\n"
+                   "  Copyright © 2001 Python Software Foundation; All Rights Reserved")
+        
+        text_label = tk.Label(content_frame, text=ack_text, font=("Arial", 10), justify=tk.LEFT, 
+                             wraplength=640, relief=tk.FLAT, bg=content_frame.cget('bg'))
+        text_label.pack(fill=tk.BOTH, expand=True, pady=10)
+        
+        # Close button
+        close_btn = ttk.Button(ack_window, text="Close", command=ack_window.destroy)
         close_btn.pack(pady=(0, 15))
 
     # --- ENCODE TAB ---
