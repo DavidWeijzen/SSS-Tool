@@ -294,7 +294,7 @@ class SecretApp:
                    "• secrets - Generate cryptographically strong random numbers\n"
                    "• hashlib - Secure hashing and message digests\n"
                    "• struct - Interpret bytes as packed binary data\n"
-                   "All standard library modules are part of Python and are licensed under the "
+                   "All these library modules are part of Python and are licensed under the "
                    "Python Software Foundation License (PSFL), which is compatible with the "
                    "GNU General Public License v3.\n\n"
                    "  Copyright © 2001 Python Software Foundation; All Rights Reserved")
